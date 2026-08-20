@@ -1,0 +1,788 @@
+<html>
+    <head>
+<title>Home Page</title>
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+        <style>
+.main{
+    display: flex;
+    gap: auto;
+}
+
+.left{
+     margin-left: 100px;
+
+}
+.left img{
+    border-radius: 50%;
+    height: 150px;
+    width: 150px;
+   
+}
+/* ll */
+.profile-dropdown{
+    position: relative;
+    margin: auto;
+    margin-right: 300px;
+    /* display: flex;
+    gap:10px */
+    gap: 10px;
+}
+
+.profile-dropdown select{
+    height: 50px;
+    width: 150px;
+    background-color: #f7a440;
+}
+
+.avatar{
+    border: none;
+    background: none;
+    cursor: pointer;
+      /* transform: rotate(45deg); */
+}
+
+.avatar-img{
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+
+
+.dropDown-menu a{
+    text-decoration: none;
+    color: black;
+}
+
+.slider {
+    background-color: bisque;
+    text-align: center;
+    border-radius: 30px;
+    margin-left: 15px;
+    margin-right: 20px;
+   
+}
+
+#slide{
+    width: 300px;
+    height: 300px;
+    object-fit: cover;
+    display: block;
+    margin: auto;
+}
+
+h1:hover, h3:hover{
+    color: gold;
+}
+
+.formC{
+/* text-align: right; */
+background-color:darkgrey;
+}
+
+.cartIcon{
+ cursor: pointer;
+ margin: 25px;
+}
+
+.searching{
+    display: flex;
+    justify-content: center;
+    margin: 20px;
+    gap: 15px;
+    position: relative;
+ /* position: fixed;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: 600px;
+    background: white;
+    padding: 10px;
+    border-radius: 20px;
+
+    z-index: 9999;      /* puts it in front 
+    box-shadow: 0 2px 10px rgba(0,0,0,0.2); */
+}
+
+.search-box{
+    position: relative;
+    width: 500px;
+}
+
+.camera-icon{
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    font-size: 24px;
+    z-index: 100;
+}
+
+.searching input{
+    width: 500px;   /* Makes it long */
+    padding: 10px;
+    font-size: 16px;
+    border-radius: 15px;
+}
+
+.search-box input{
+    width: 100%;
+    padding: 10px 50px 10px 15px;
+    font-size: 16px;
+    border-radius: 25px;
+}
+
+.searching button{
+    padding: 10px 20px;
+     border-radius: 20px;
+}
+
+footer p{
+    text-align: center;
+}
+
+iframe{
+    filter: brightness(0.4);
+}
+
+footer{
+    background-color: antiquewhite;
+    text-align: center;
+}
+
+.menu{
+    display:flex;
+    justify-content: space-between;
+   
+    gap:20px;
+    align-items:flex-start;
+}
+.menu1{
+    flex:1;
+    background-color: rgb(230, 112, 17);
+    width: 250px;
+     border-radius: 20px;
+     margin-left: 15px;
+      justify-content: center;
+    
+}
+
+.menu1 button{
+     justify-content: center;
+    margin-left: 20px;
+    margin-top: 20px;
+    width: 200px;
+    height: 50px;
+    font-weight: bold;
+}
+
+.menu2{
+    background-color:burlywood;
+  border-radius: 20px;
+    width: fit-content;
+    flex:4;
+    margin-right: 20px;
+    
+}
+.Bcontainer{
+
+border-radius: 20px;
+margin-top: auto;
+width: 600px;
+display: flex;
+background-color:burlywood;
+height: 100%;
+flex-wrap: wrap;
+gap:10px;
+justify-content: space-between;
+margin-bottom: 10px;
+margin-left: 15px;
+}
+
+/* .carting{
+    display: none;
+} */
+
+.card{
+    border: 1px solid black;
+    position: relative;
+    width: max-content;
+    text-align: center;
+    display: inline-block;
+    margin: 5px;
+    overflow: visible;
+    flex: 0 0 33.333%;
+    height: 300px;
+    border-radius: 20px;
+    top: 5px;
+    padding-top: 10px;
+  
+    
+}
+.menu .menu2 .Bcontainer .card img{
+width: 90%;
+height:fit-content;
+position: relative;
+object-fit: cover;
+
+}
+.title{
+    font-weight: bold;
+    margin: 20px;
+    position: absolute;
+}
+.bb{
+    border: 2px solid burlywood;
+    background: #f7a440;
+    position: absolute;
+    color: white;
+    font-weight: bold;
+    margin: 10px;
+    margin-left: 5px;
+   
+    padding: 10px 10px;
+    cursor: pointer;
+   border-radius: 10px;
+}
+.bb:hover{
+    color:green;
+}
+
+.cartitems{
+    background-color:bisque;
+    color:white;
+    position: fixed;
+    width: 400px;
+    inset: 0 0 0 auto;
+    
+    /* display: none;  */
+    top:400px;
+    bottom: 5px;
+    border-radius: 10px;
+    right:10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+ .btnclass{
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    bottom: auto;
+    gap: 5px;
+}
+
+.btnclass button{
+    font-weight: 500;
+    background-color: #f7a440;
+}
+
+.cartitems{
+    
+}
+
+.cartitems .image{
+   display: none;
+}
+
+.cartitems .listcart .items{
+    display: grid;
+    grid-template-columns: 70px 150px 50px 1fr;
+
+}
+
+
+.cartitems .listcart .items .quantity{
+    gap: 5px;
+    top: 10px;
+}
+
+.cartitems .listcart .items .quantity span{
+    
+   /* // display: inline-block; */
+    background-color: white;
+    color:black;
+    border-radius: 50%;
+    font-weight: bold;
+    gap: 5px;
+}
+
+.quantity button{
+    border-radius: 50%;
+    top:5px;
+}
+
+.cartList{
+display: flex; 
+justify-content: space-between;
+top:5%;
+right: 5%;
+}
+.cartList button{
+    
+}
+     /* settings inside a cart item */
+.cart-item{
+    /* display:none; */
+    align-items:center;
+    gap:10px;
+    padding:10px;
+    color: black;
+   
+}
+
+.cart-item img{
+    width:50px;
+    height:50px;
+    object-fit:cover;
+}
+.bottom{
+   
+}
+
+.total{
+    display: none;
+}
+
+.hidden{
+    display: none;
+}
+
+.socials{
+    margin-bottom: 20px;
+}
+
+.socials a{
+    text-decoration: none;
+    margin: 0 12px;
+    color: black;
+    font-size: 30px;
+    transition: 0.3s;
+}
+
+.socials a:hover{
+    color: #f7a440;
+    transform: scale(1.2);
+}
+
+        </style>
+
+    <script>
+ const images = [
+            "adey.png",
+            "profile.jpg"
+            
+        ];
+
+        let index = 0;
+
+        setInterval(() => {
+            index = (index + 1) % images.length;
+            document.getElementById("slide").src = images[index];
+        }, 3000); 
+
+        // add cart for the cart icon
+        // And a counter as a notification : => TO BE IMPLEMENTED
+        function addcart() {
+            const tocart = document.getElementById("cartitems")
+            if(tocart.style.display === "block"){
+                tocart.style.display = "none"
+            } else{
+                tocart.style.display = "block"
+            }
+        }
+
+        function logout(select){
+            if (select.value === "logout") {
+        window.location.href = "delivery.html";
+    }}
+
+    //     function addtocart(){
+    //         const cart = document.getElementById("listcart");
+    //         const product = document.getElementById("item1");
+
+    //          const item = document.createElement("div");
+
+    // item.className = "cart-item";
+
+    // item.innerHTML = `
+    //     <img src="burger.jpg">
+    //     <span>Cheese Burger</span>
+    //      <span> Price </span>
+    //     <button onclick="this.parentElement.remove()">Remove</button>
+    // `;
+
+    // cart.appendChild(item);
+           
+    // //          const item = document.createElement("div");
+    //      item.innerHTML = `
+    //     <h4>Cheese Burger</h4>
+    //     <p>100 ETB</p>
+    // `;
+
+    
+    //           const copy = product.cloneNode(true); // true = copy all child elements
+    //           const btn = copy.querySelector("button");
+    // if (btn) {
+    //     btn.remove();
+    // }
+
+    //  const removeBtn = document.createElement("button");
+    //  removeBtn.innerText = "Remove";
+
+    //   removeBtn.onclick = function() {
+    //     copy.remove();
+    // };
+
+
+
+    //     copy.appendChild(removeBtn);
+
+    //     cart.appendChild(copy);
+
+    //       cart.style.display = "block";
+      //  }   
+function calc()
+{
+    const minus = document.getElementById("minus");
+    const values = document.getElementById("values");
+    const plus = document.getElementById("plus");
+
+    let count = 1;
+    plus.addEventListener("click", ()=>{
+        count++;
+        values.textContent = count;
+    })
+
+     minus.addEventListener("click", ()=>{
+        count--;
+        values.textContent = count;
+     })
+}
+
+
+         function addtocart(button){
+
+    const minus = document.getElementById("minus");
+    const values = document.getElementById("values");
+    const plus = document.getElementById("plus");
+    let count = 1;
+   
+           const card = button.closest(".card");
+
+    // Get values from the card
+    const title = card.querySelector(".title").innerText;
+    const image = card.querySelector("img").src;
+    const size = card.querySelector("select").value;
+    const Price = card.querySelector(".price").innerText;
+
+    // Cart container
+    const cart = document.getElementById("listcart");
+
+    // Create cart item
+    const item = document.createElement("div");
+    item.classList.add("cart-item");
+
+    item.innerHTML = `
+    <div class="upper">   
+    <img src="${image}">
+        <span>${title}</span>
+        <span>${size}</span> 
+        
+</div>  <br>
+
+        <div class="bottom">
+        <div class="quantity">
+             
+                <button class="minus" onclick="${count--};
+        values.textContent = ${count}"> < </button>
+                <span id="values">1</span>
+                <button class="plus" onclick="${count++};
+        values.textContent = ${count}"> > </button>
+            </div>
+
+            <div class="price">
+                <span>${Price * count}</span>
+          </div>  
+        
+        </div>
+        <button onclick="this.parentElement.remove()">
+            Remove
+        </button><br>
+    `;
+
+    // Show the item
+    item.style.display = "flex";
+
+    // Add to cart
+    cart.appendChild(item);
+   
+
+}    
+        function clearCart()
+        {
+            const clear = document.getElementById("clear");
+              clear.closest(".listcart").remove();
+            // document.getElementById("listcart").innerHTML = "";
+        }
+
+
+
+        function filterMenu(category){
+
+    let items = document.querySelectorAll(".card");
+
+    items.forEach(item=>{
+
+        if(category === "all"){
+            item.classList.remove("hidden");
+        }
+        else if(item.classList.contains(category)){
+            item.classList.remove("hidden");
+        }
+        else{
+            item.classList.add("hidden");
+        }
+
+    });
+
+}
+  
+    </script>
+    </head>
+   <body>
+    <header>
+        <div class="main">
+            <div class="left">
+                <img src="logo.png" /> <br>
+<h1>Meba Burger</h1>
+            </div>
+
+            <div class="profile-dropdown">
+       <button class="avatar"  aria-label="Toggle-profile-menu">
+       
+        <img src="dora.png" alt="Avatar" class="avatar-img"/>
+         
+       </button>
+       
+    <select onchange="logout(this)" id="country" name="country">
+        <option value="">-- V's Avatar --</option>
+        <option value="profile">Profile</option>
+        <option value="setting">Setting</option>
+        <option value="help">Help</option> 
+        <option value="logout">Logout</option>
+
+    </select>
+
+    <lable onclick="addcart()" class="cartIcon"> 🛒</lable>
+   
+    <div>
+         </div>
+        </div><br><br><br>
+        </div>
+
+
+        <div class="slider"> 
+            <h3>Today's Special</h3>
+          <img style="border-radius: 20px;" id="slide" src="dora.png" />  
+
+        </div>
+    </header><br>
+
+<body>
+<div class="searching" >
+<div class="search-box">
+
+<input type="text" placeholder="Good Time to Eat" />
+  <label for="imageUpload" class="camera-icon">
+        📷
+    </label>
+
+ <input
+        type="file"
+        id="imageUpload"
+        name="image"
+        accept="image/*"
+        hidden
+    >
+
+
+</div>
+<button type="submit">Search</button>
+</div>
+
+<div class="menu">
+    <div class="menu1">
+<button onclick="filterMenu('all')"> All</button> <br><br><br>
+<button onclick="filterMenu('drink')"> Drinks</button> <br><br><br>
+<button onclick="filterMenu('desert')"> Desert</button> <br><br><br>
+<button onclick="filterMenu('drink')"> Buffe</button> <br><br><br>
+<button onclick="filterMenu('desert')"> Noodles</button> <br><br><br>
+<button onclick="filterMenu('drink')"> Juices</button> <br><br><br>
+<button onclick="filterMenu('desert')"> Vegies</button> <br><br><br>
+
+    </div>
+
+    <div class="menu2">
+
+<div class="Bcontainer" id="Bcontainer">
+   
+
+    <div class="card drink" id="item1">
+        
+        <img src="burger.jpg" />
+        <div class="title"> Cheese Burger</div>
+            <div>
+            <lable>Size</lable>
+            <select>
+                <option> Small</option>
+                 <option> Medium</option>
+                  <option> Double</option>
+            </select><br>
+            </div><br>
+             <div class="price" id="price"> 400</div>
+        <button onclick="addtocart(this)" class="bb"> Order Now</button>
+    </div>
+
+    <div class="card drink" id="item2">
+        <img src="burger.jpg" />
+        <div class="title"> Cheese Burger</div>
+            <div>
+            <lable>Size</lable>
+            <select>
+                <option> Small</option>
+                 <option> Medium</option>
+                  <option> Double</option>
+            </select><br>
+            </div><br>
+            <div class="price" id="price"> 400</div>
+        <button  onclick="addtocart(this)" class="bb"> Order Now</button>
+    </div>
+
+
+<div class="card desert" id="item3">
+        <img src="burger.jpg" />
+        <div class="title"> Cheese Burger</div>
+            <div>
+            <lable>Size</lable>
+            <select>
+                <option> Small</option>
+                 <option> Medium</option>
+                  <option> Double</option>
+            </select><br>
+            </div><br>
+             <div class="price" id="price"> 400</div>
+        <button onclick="addtocart(this)"  class="bb"> Order Now</button>
+    </div>
+
+
+<div class="card desert" id="item4">
+        <img src="burger.jpg" />
+        <div class="title"> Cheese Burger</div>
+            <div>
+            <lable>Size</lable>
+            <select>
+                <option> Small</option>
+                 <option> Medium</option>
+                  <option> Double</option>
+            </select><br>
+            </div><br>
+             <div class="price" id="price"> 400</div>
+        <button  onclick="addtocart(this)"  class="bb"> Order Now</button>
+    </div>
+
+
+<div class="card drink" id="item5">
+        <img src="burger.jpg" />
+        <div class="title"> Cheese Burger</div>
+            <div>
+            <lable>Size</lable>
+            <select>
+                <option> Small</option>
+                 <option> Medium</option>
+                  <option> Double</option>
+            </select><br>
+            </div><br>
+             <div class="price" id="price"> 400</div>
+        <button onclick="addtocart(this)" class="bb"> Order Now</button>
+    </div>
+
+
+<div class="card desert" id="item6">
+        <img src="burger.jpg" />
+        <div class="title"> Cheese Burger</div>
+            <div>
+            <lable>Size</lable>
+            <select>
+                <option> Small</option>
+                 <option> Medium</option>
+                  <option> Double</option>
+            </select><br>
+            </div><br>
+         <div class="price" id="price"> 400</div>    
+        <button  onclick="addcart()" class="bb"> Order Now</button>
+    </div>
+
+</div>
+
+    </div>
+</div><br>
+
+<!-- //cart div -->
+
+<div class="cartitems" id="cartitems"> 
+
+   
+   
+    <div class="listcart" id="listcart">
+
+         <div class="cartList">
+    <h1> Foods</h1>
+    <button class="clear" id="clear" onclick="clearCart()"> Clear All </button>
+</div>
+            
+       
+    </div>
+<div class="total" id="total">
+    <lable " >Total : </lable>
+</div>    
+   <div class="btnclass">
+    <button class="close">Close</button>
+    <button class="checkout">Checkout</button>
+   </div>
+</div>
+
+
+<div class="container"> 
+    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d7881.51499613568!2d38.733158147861495!3d8.994447964262022!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x164b8429b40bf25b%3A0x243b34f3ed13fe99!2zUHVzaGtpbiBTcXVhcmUgfCBTYXJiZXQgfCDhjZHhiL3hiqrhipUg4Yqg4Yuw4Ymj4Ymj4YutIHwg4Yiz4Yit4Ymk4Ym1!5e0!3m2!1sen!2set!4v1780562315600!5m2!1sen!2set" width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+</div> <br><br>
+
+
+<footer>
+    <div class="socials">
+ <a href="https://x.com" target="_blank">
+            <i class="fab fa-x-twitter"></i>
+        </a>
+
+        <a href="https://youtube.com" target="_blank">
+            <i class="fab fa-youtube"></i>
+        </a>
+
+        <a href="https://telegram.org" target="_blank">
+            <i class="fab fa-telegram"></i>
+        </a>
+
+        <a href="https://wa.me/251900000000" target="_blank">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+
+    </div>
+   <p>  V's Business &copy; 2026. 🇪🇹 All rights reserved. </p> 
+</footer>
+   </body> 
+</html>

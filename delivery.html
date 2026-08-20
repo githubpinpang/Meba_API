@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+    h3{
+        text-align: center;
+    }
+
+    .book{
+        position: fixed;
+        right:0px;
+        height: 50px;
+        width: 150px;
+        margin-right: 20px;
+        background-color: blanchedalmond;
+        font-weight: bold;
+    }
+
+    .aa{
+        float: right;
+         margin-right: 35px; 
+         height: 70px;
+         width:100px;
+    }
+
+    #registerForm{
+    display: none;
+    float : right
+}
+.middle{
+    background-color: blanchedalmond;
+    height: 500px;
+    width:100%;
+}
+.download{
+    /* float:right; */
+    left:0%;
+    margin-left: 10px;
+}
+</style>
+
+<script>
+
+  function showform(){
+  const form = document.getElementById("registerForm");
+   if (form.style.display === "block") {
+        form.style.display = "none";
+    } else {
+        form.style.display = "block";
+    }
+}
+</script>
+
+    <title>Delivery Page</title>
+    <h3 >Meba Burger</h3>
+
+    <button class="book"> Book Now</button><br><br><br>
+     <img src="meba.png" height="300px"  width="100%"/> <br>
+</head>
+<body>
+<button onclick="showform()" class="aa"> Register Here</button><br><br><br>
+
+  <form id="registerForm">
+            <label>Name:</label><br>
+            <input type="text" name="name"><br><br>
+
+            <label>Email:</label><br>
+            <input type="email" name="email" id="Email"><br><br>
+
+            <label>Password:</label><br>
+            <input type="password" name="password" id="password"><br><br>
+
+            <button type="submit" >Submit</button> //onclick="window.location.href='index.html'"
+        </form><br>
+        <p id="message"></p>
+
+<script src="script.js"></script>
+
+   <!-- <a class="aa" href="index.html">Register Here</a>  -->
+    <div class="middle">
+   <a class="download" href="">Download The App <br> from play-Store</a>
+   </div>
+
+   <footer>
+    <p style="text-align: center"> V's Business &copy; 2026. All rights reserved</p>
+   </footer>
+    
+</body>
+</html>

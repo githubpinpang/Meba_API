@@ -1,0 +1,231 @@
+<html>
+    <head>
+        <style>
+.Form1{
+    text-align: center;
+}
+.container{
+    background-color: bisque;
+    display: flex;
+    /* width: 1500px; */
+    height: 1000px; 
+    border-radius: 20px;
+   margin-left: 10px;
+   margin-right: 20px;
+   gap: 80px;
+   /* justify-content: space-between; */
+}
+
+.menu{
+
+    margin-left: 20px;
+    width: 200px;
+    height:auto;
+   margin: 20px 0px 20px 20px;
+    background-color: chocolate;
+    text-align: center;
+    border-radius: 20px;
+}
+.menu button{
+margin-top: 20px;
+border-radius: 10px;
+width: 100px;
+}
+.menu button:hover{
+    background-color: bisque;
+}
+.lists{
+   /* margin: 100px; */
+   width :1400px;
+   height: auto;
+   gap: 10px;
+   background-color:antiquewhite;
+    margin: 20px 10px 20px 20px;
+    border-radius: 20px;
+}
+
+.admins{
+display: flex;
+/* gap: 150px;  */
+justify-content: space-between;
+
+margin-left: 200px; 
+margin-right: 200px;
+/* align-content: space-between; */
+
+}
+.adForm{
+   left: 200px; 
+}
+
+.Form1{
+     flex: 0 0 33.333%;
+}
+
+.notification
+{
+ position: relative;    
+ display: inline-block;
+}
+.buton{
+    width: 80px;
+    height: 40px;
+    position: relative;
+
+   
+}
+
+.bnot{
+     width: 35px;
+    height: 35px;
+    border-radius: 50px;
+    position: absolute;
+     /* border: none; */
+     background-color: red;
+      /* bottom: -2px;   */
+     right: -0.025px;  
+      top: 22px;  
+     /* display:none; */
+    /* right:10%; */
+    /* transform:translateX(-50%); */
+     border: 1px solid blue;
+
+}
+.buton:hover{
+    background-color:bisque;
+}
+
+.ImgSample{
+width: 300px;
+height:300px;
+background-color: antiquewhite;
+display: none;
+}
+
+.cart-item{
+    /* display:none; */
+    align-items:center;
+    gap:10px;
+    padding:10px;
+}
+
+ .span{
+    text-align: center;
+}
+        </style>
+
+        <script>
+
+         function addFood(event){
+    //event.preventDefault(); // Prevent form refresh
+
+    // Get form values
+    const name = document.getElementById("name").value;
+    const price = document.getElementById("price").value;
+    const imageInput = document.getElementById("image");
+
+    if(name === "" || price === "" || imageInput.files.length === 0){
+        alert("Please fill all fields");
+        return;
+    }
+
+    const file = imageInput.files[0];
+    const reader = new FileReader();
+    
+
+    reader.onload = function(e){
+
+        // Show image in ImgSample
+        const sample = document.getElementById("ImgSample");
+        sample.style.display = "block";
+        sample.innerHTML = `
+            <img src="${e.target.result}"
+                 style="width:100%;height:100%;object-fit:cover;">
+        `;
+
+        // Create food card
+        const food = document.createElement("div");
+        food.classList.add("cart-item");
+
+        food.innerHTML = `
+            <img src="${e.target.result}"
+                 width="100" height="100">
+            <div>
+                <h3>${name}</h3>
+              Price:<p>${price} ETB</p>
+            </div>
+        `;
+
+        document.getElementById("lists").appendChild(food);
+
+        // Clear form
+        document.getElementById("name").value = "";
+        document.getElementById("price").value = "";
+        document.getElementById("image").value = "";
+    };
+
+    reader.readAsDataURL(file);
+}
+   
+
+   
+        </script>
+        <title>Meba Admin</title>
+    </head>
+
+    <body>
+        <header>
+            <h2 style="text-align: center;">This Is Meba's Admin Page</h2>
+
+        </header>
+
+        <div class="admins">
+ <div class="adForm">
+
+<form class="Form1">
+   
+    Name: <input type="text" id="name" placeholder="Name of the Food"/> <br> <br>
+
+    Price: <input type="text" id="price" placeholder="Price"/> <br> <br>
+    Category: <select name="Menu-Category">
+        <option>Menu Category</option>
+    
+        <option value="food">Food</option>
+        <option value="drink">Drink</option>
+        <option value="desert">Desert</option>
+    </select><br><br>
+    Image: <input type="file" id="image"/> <br> <br>
+    <button type="button" onclick="addFood(event)"> Add to Page </button>
+    </form><br><br>
+    </div>
+
+    <div class="ImgSample" id="ImgSample">
+
+    </div>
+
+    <div class="notification">
+        <button class="buton"> Notification </button>
+        <button class="button bnot"> 0 </button>
+
+    </div>
+
+</div><br><br>
+
+<div class="container">
+    <div class="menu">
+        <button>All</button><br>
+        <button>Food</button><br>
+        <button>Drink</button><br>
+        <button>Desert</button><br>
+    </div>
+
+    <div class="lists" id="lists">
+
+    </div>
+
+</div>
+        <footer>
+<p class="span">V's Business &copy; 2026. All Rights Reserved </p>
+        </footer>
+    </body>
+</html>
