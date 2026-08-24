@@ -33,7 +33,7 @@ app.use('/food', foodRouter);
 
 
 
-
-app.listen(process.env.PORT, () => {
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, () => {
     console.log("App is running at port", process.env.PORT);
 });
