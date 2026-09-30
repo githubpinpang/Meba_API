@@ -12,6 +12,10 @@ require("dotenv").config();
 const signInRouter = require('./Routes/signIn.js');
 const foodRouter = require('./Routes/foodItem.js');
 
+const cartRoutes = require("./Routes/cartRoute.js");
+
+app.use("/API/cart", cartRoutes);
+
 app.use(express.json());
 app.use(cors());
 //app.use(express.urlencoded)
@@ -24,6 +28,8 @@ db();
 
 app.use('/Vs',signInRouter );
 app.use('/food', foodRouter);
+
+app.use('/API/cart', cartRoutes);
 
 
 
